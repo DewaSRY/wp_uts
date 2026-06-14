@@ -1,48 +1,22 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: [
-    '@nuxt/eslint',
-    '@nuxt/image',
-    '@nuxt/ui',
-    '@nuxt/content',
-    '@vueuse/nuxt',
-    'nuxt-og-image',
-    'motion-v/nuxt'
-  ],
-
-  devtools: {
-    enabled: true
+  compatibilityDate: "2026-06-14",
+  devtools: { enabled: true },
+  modules: ["vuetify-nuxt-module"],
+  css: ["@mdi/font/css/materialdesignicons.css"],
+  vuetify: {
+    vuetifyOptions: {
+      theme: {
+        defaultTheme: "light",
+        themes: {
+          light: {
+            colors: {
+              primary: "#1E4D92",
+              secondary: "#0F766E",
+              background: "#F8FAFC",
+            },
+          },
+        },
+      },
+    },
   },
-
-  css: ['~/assets/css/main.css'],
-
-  content: {
-    experimental: {
-      sqliteConnector: 'native'
-    }
-  },
-
-  compatibilityDate: '2024-11-01',
-
-  nitro: {
-    prerender: {
-      routes: [
-        '/'
-      ],
-      crawlLinks: true
-    }
-  },
-
-  eslint: {
-    config: {
-      stylistic: {
-        commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
-    }
-  },
-
-  ogImage: {
-    zeroRuntime: true
-  }
-})
+});
