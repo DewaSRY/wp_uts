@@ -1,8 +1,12 @@
 export default defineNuxtConfig({
   compatibilityDate: "2026-06-14",
   devtools: { enabled: true },
+  ssr: true,
   modules: ["vuetify-nuxt-module"],
   css: ["@mdi/font/css/materialdesignicons.css"],
+  nitro: {
+    preset: "static",
+  },
   vuetify: {
     vuetifyOptions: {
       theme: {
